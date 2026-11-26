@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { FaLinkedin, FaGithub, FaDownload, FaArrowRight } from "react-icons/fa";
-import resume from "../files/resume.pdf";
 
 const PHRASES = [
   "Pixel perfectionist with a backend brain.",
@@ -59,29 +58,49 @@ const Home = () => {
             <span className="grad-text">Developer</span>
           </h1>
 
-          <p className="typed-line hero-rise" style={{ "--d": "220ms" , fontStyle: "italic",  fontSize: "2rem" }}>
+          <p
+            className="typed-line hero-rise"
+            style={{ "--d": "220ms", fontStyle: "italic", fontSize: "2rem" }}
+          >
             <span className="typed">{typed}</span>
             <b className="caret" />
           </p>
 
           <p className="home-sub hero-rise" style={{ "--d": "320ms" }}>
-            Turning ideas into responsive, real-world web applications, from the UI to the database.
+            Turning ideas into responsive, real-world web applications, from the
+            UI to the database.
           </p>
 
           <div className="home-cta hero-rise" style={{ "--d": "420ms" }}>
             <a href="#project" className="btn btn-primary">
               View my work <FaArrowRight size={13} />
             </a>
-            <a href={resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+
+            <a
+              href="https://drive.google.com/file/d/14nucyj4SmYJX6yS0usjVvbUxNsBNqILO/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost"
+            >
               <FaDownload size={13} /> Resume
             </a>
           </div>
 
           <div className="home-socials hero-rise" style={{ "--d": "520ms" }}>
-            <a href="https://www.linkedin.com/in/yvrjbhatiya/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <a
+              href="https://www.linkedin.com/in/yvrjbhatiya/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
               <FaLinkedin size={22} />
             </a>
-            <a href="https://github.com/yvrjbhatiya" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <a
+              href="https://github.com/yvrjbhatiya"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
               <FaGithub size={22} />
             </a>
           </div>
