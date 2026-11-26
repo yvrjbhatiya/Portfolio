@@ -3,13 +3,13 @@ Welcome to my portfolio website! This is a showcase of my skills, projects, and 
 
 ## Technologies Used
 
-- **React**
+- **React** (Vite), AOS, react-icons
 
 ## Key Sections
 
 - **About**: Learn about my background, skills, and interests. Get to know the person behind the code.
 
-- **Projects**: Explore a curated selection of my projects. Each project comes with a description, technologies used, and a link to the live demo or GitHub repository.
+- **Projects**: Explore my projects in Grid, List, Carousel or Showcase view, with category filters and search. Add new ones in `src/data/projects.js`. Each project comes with a description, technologies used, and a link to the live demo or GitHub repository.
 
 - **Contact**: Reach out to me! Whether it's for a potential collaboration, a job opportunity, or just to say hello, I'm always open to new connections.
 
@@ -32,7 +32,7 @@ Welcome to my portfolio website! This is a showcase of my skills, projects, and 
 3. **Start the Development Server**:
 
    ```bash
-    npm start
+    npm run dev
    ````
 
 ## Hosted Url-

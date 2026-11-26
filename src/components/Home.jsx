@@ -1,60 +1,89 @@
-import React from "react";
-import { FaLinkedin, FaGithub, FaArrowDown } from "react-icons/fa";
+import React, { useEffect, useState } from "react";
+import { FaLinkedin, FaGithub, FaDownload, FaArrowRight } from "react-icons/fa";
 import resume from "../files/resume.pdf";
 
+const PHRASES = [
+  "Pixel perfectionist with a backend brain.",
+  "Making ugly websites question their existence.",
+  "I make things pretty AND functional.",
+  "A little design obsession, a lot of logic.",
+  "Connecting pretty pixels to serious business.",
+  "Fixing bugs I probably created myself.",
+];
+
+const useTyped = (phrases) => {
+  const [text, setText] = useState("");
+  const [i, setI] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const full = phrases[i];
+    const done = !deleting && text === full;
+    const empty = deleting && text === "";
+    const delay = done ? 1600 : empty ? 300 : deleting ? 35 : 70;
+
+    const t = setTimeout(() => {
+      if (done) setDeleting(true);
+      else if (empty) {
+        setDeleting(false);
+        setI((i + 1) % phrases.length);
+      } else {
+        setText(full.slice(0, text.length + (deleting ? -1 : 1)));
+      }
+    }, delay);
+    return () => clearTimeout(t);
+  }, [text, deleting, i, phrases]);
+
+  return text;
+};
+
 const Home = () => {
+  const typed = useTyped(PHRASES);
+
   return (
     <section className="home" id="home">
-      <div className="home-container">
-        <div className="home-content">
-          <div className="home-main">
-            <div className="home-text">
-              <h1
-                data-aos="fade-up"
-                data-aos-anchor-placement="center-bottom"
-                data-aos-duration="1000"
-                style={{ textAlign: "center" }}
-              >
-                Full-Stack <br />
-                Developer
-              </h1>
-              <p
-                data-aos="fade-up"
-                data-aos-anchor-placement="center-bottom"
-                data-aos-duration="1000"
-              >
-                Turning ideas into responsive, real-world web applications, from the UI to the database.
-              </p>
+      <div className="orb orb-1" />
+      <div className="orb orb-2" />
+      <div className="orb orb-3" />
+      <div className="grid-bg" />
 
-              <div className="home-socials">
-                <a
-                  href="https://www.linkedin.com/in/yvrjbhatiya/"
-                  data-aos="fade-right"
-                  data-aos-delay="400"
-                  data-aos-easing="ease-out-cubic"
-                >
-                  <FaLinkedin size={24} />
-                </a>
-                <a
-                  href="https://github.com/yvrjbhatiya"
-                  data-aos="fade-up"
-                  data-aos-delay="400"
-                  data-aos-easing="ease-out-cubic"
-                >
-                  <FaGithub size={24} />
-                </a>
-                <a
-                  href={resume}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-aos="fade-left"
-                  data-aos-delay="400"
-                  data-aos-easing="ease-out-cubic"
-                >
-                  <FaArrowDown size={24} />
-                </a>
-              </div>
-            </div>
+      <div className="home-container">
+        <div className="home-text">
+          <span className="badge hero-rise" style={{ "--d": "0ms" }}>
+            <i /> Open to opportunities
+          </span>
+
+          <h1 className="hero-rise" style={{ "--d": "100ms" }}>
+            Full-Stack
+            <br />
+            <span className="grad-text">Developer</span>
+          </h1>
+
+          <p className="typed-line hero-rise" style={{ "--d": "220ms" , fontStyle: "italic",  fontSize: "2rem" }}>
+            <span className="typed">{typed}</span>
+            <b className="caret" />
+          </p>
+
+          <p className="home-sub hero-rise" style={{ "--d": "320ms" }}>
+            Turning ideas into responsive, real-world web applications, from the UI to the database.
+          </p>
+
+          <div className="home-cta hero-rise" style={{ "--d": "420ms" }}>
+            <a href="#project" className="btn btn-primary">
+              View my work <FaArrowRight size={13} />
+            </a>
+            <a href={resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              <FaDownload size={13} /> Resume
+            </a>
+          </div>
+
+          <div className="home-socials hero-rise" style={{ "--d": "520ms" }}>
+            <a href="https://www.linkedin.com/in/yvrjbhatiya/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <FaLinkedin size={22} />
+            </a>
+            <a href="https://github.com/yvrjbhatiya" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <FaGithub size={22} />
+            </a>
           </div>
         </div>
       </div>
