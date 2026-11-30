@@ -4,8 +4,6 @@ import {
   SiRedux,
   SiTailwindcss,
   SiMui,
-  SiBootstrap,
-  SiExpress,
   SiMongodb,
   SiMysql,
   SiPostman,
@@ -24,14 +22,12 @@ const STACK = [
       [SiRedux, "Redux Toolkit", "#764abc"],
       [SiTailwindcss, "Tailwind CSS", "#06b6d4"],
       [SiMui, "Material UI", "#007fff"],
-      [SiBootstrap, "Bootstrap", "#7952b3"],
     ],
   },
   {
     group: "Backend",
     items: [
       [FaNodeJs, "Node.js", "#5fa04e"],
-      [SiExpress, "Express.js", null],
       [SiMongodb, "MongoDB", "#47a248"],
       [SiMysql, "MySQL", "#4479a1"],
     ],
@@ -43,6 +39,7 @@ const STACK = [
       [FaGithub, "GitHub", null],
       [SiPostman, "Postman", "#ff6c37"],
       [SiVercel, "Vercel", null],
+
     ],
   },
 ];

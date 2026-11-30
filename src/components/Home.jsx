@@ -77,7 +77,7 @@ const Home = () => {
             </a>
 
             <a
-              href="https://drive.google.com/file/d/14nucyj4SmYJX6yS0usjVvbUxNsBNqILO/view?usp=sharing"
+              href="https://drive.google.com/file/d/17COPR5uHwicrWHVULyFjIhKVOaqXAMl8/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-ghost"
