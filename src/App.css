@@ -863,16 +863,16 @@ a {
   font-size: 1.15rem;
   color: var(--muted);
 }
+
+/* RESPONSIVE IMAGE FRAME: scales with width via aspect-ratio */
 .media-frame {
-  --frame-h: 22rem;
-  height: var(--frame-h);
+  aspect-ratio: 16 / 10;
   overflow: hidden;
 }
 .media-frame img {
   display: block;
   width: 100%;
-  height: auto;
-  min-height: var(--frame-h);
+  height: 100%;
   object-fit: cover;
   object-position: top;
 }
@@ -967,6 +967,7 @@ a {
   box-shadow: var(--shadow);
 }
 .showcase-stage {
+  min-width: 0;
   animation: fade-in 0.5s ease both;
   padding: 1.6rem;
   border: 1px solid var(--border);
@@ -975,9 +976,10 @@ a {
   box-shadow: var(--shadow);
 }
 .showcase-stage .media-frame {
-  --frame-h: 38rem;
+  aspect-ratio: 16 / 10;
 }
 .showcase-info {
+  min-width: 0;
   padding: 0.4rem 1rem 1rem;
 }
 .showcase-info .chips {
@@ -1250,6 +1252,10 @@ a {
   .showcase-nav button.on {
     transform: none;
   }
+  .showcase-stage,
+  .showcase-info {
+    min-width: 0;
+  }
 }
 
 @media (max-width: 768px) {
@@ -1312,9 +1318,21 @@ a {
   .search input {
     width: 100%;
   }
-  .showcase-stage .media-frame {
-    --frame-h: 26rem;
+
+  /* project images on mobile */
+  .showcase-stage {
+    padding: 1rem;
+    border-radius: 1.8rem;
   }
+  .media-bar em {
+    padding-right: 0;
+    font-size: 1rem;
+  }
+  .project-btn .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
   .footer-content {
     flex-direction: column;
     text-align: center;
@@ -1332,4 +1350,12 @@ a {
   .section-head p {
     font-size: 1.6rem;
   }
+  .media-frame,
+.showcase-stage .media-frame {
+  aspect-ratio: auto;
+}
+.media-frame img {
+  height: auto;
+  object-fit: contain;
+}
 }
